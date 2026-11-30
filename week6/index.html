@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Week 6 Student List</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="app.js" defer></script>
+</head>
+<body>
+
+    <h1>Student Grades</h1>
+
+    <p id="status"></p>
+
+    <div class="controls">
+        <button id="allBtn">All</button>
+        <button id="passingBtn">Passing Only</button>
+        <button id="refreshBtn">Refresh</button>
+    </div>
+
+    <ul id="list"></ul>
+
+    <h2>Add Student</h2>
+
+    <form id="studentForm">
+        <input
+            type="text"
+            id="name"
+            placeholder="Student Name"
+        >
+
+        <input
+            type="number"
+            id="score"
+            placeholder="Score"
+        >
+
+        <button type="submit">Add Student</button>
+    </form>
+
+    <p id="message"></p>
+
+</body>
+</html>
