@@ -1,0 +1,76 @@
+/*
+Week 6 Lesson 2 Task 3
+
+Error 1:
+Failed to fetch
+Cause:
+Opening with file:// blocks fetch requests.
+
+Error 2:
+Unexpected token n in JSON at position 4
+Cause:
+JSON keys must use double quotes.
+
+Error 3:
+Promise { <pending> }
+Cause:
+Missing await, variable contains a Promise instead
+of fetched data.
+*/
+
+body {
+    font-family: Arial, sans-serif;
+    max-width: 700px;
+    margin: auto;
+    padding: 20px;
+}
+
+h1 {
+    text-align: center;
+}
+
+.controls {
+    margin-bottom: 15px;
+}
+
+button {
+    padding: 10px 15px;
+    cursor: pointer;
+}
+
+ul {
+    padding: 0;
+}
+
+li {
+    list-style: none;
+    padding: 10px;
+    margin-bottom: 8px;
+    border: 1px solid #ccc;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.failing {
+    color: red;
+    font-weight: bold;
+}
+
+.delete-btn {
+    background: crimson;
+    color: white;
+    border: none;
+    padding: 6px 10px;
+}
+
+#message {
+    color: red;
+    font-weight: bold;
+}
+
+#status {
+    font-weight: bold;
+    color: blue;
+}
