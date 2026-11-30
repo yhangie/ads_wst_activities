@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Students API Client</title>
+</head>
+<body>
+  <h1>Students Directory</h1>
+
+  <form id="add-student-form">
+    <div>
+      <label for="api-key">Bearer API Key:</label>
+      <input type="password" id="api-key" name="api_key" placeholder="Paste your API key">
+    </div>
+    <div>
+      <label for="student-name">Name:</label>
+      <input type="text" id="student-name" name="name" required>
+    </div>
+    <div>
+      <label for="student-email">Email:</label>
+      <input type="email" id="student-email" name="email" required>
+    </div>
+    <button type="submit">Add Student</button>
+    <button type="button" id="refresh-btn">Refresh List</button>
+  </form>
+
+  <p id="status-msg" role="status"></p>
+  <ul id="students-list"></ul>
+
+  <script>
+    const API_URL = '/ads-wst/week11-12/api/students.php';
+    const listEl = document.getElementById('students-list');
+    const statusEl = document.getElementById('status-msg');
+    const formEl = document.getElementById('add-student-form');
+    const nameInput = document.getElementById('student-name');
+    const emailInput = document.getElementById('student-email');
+    const keyInput = document.getElementById('api-key');
+    const refreshBtn = document.getElementById('refresh-btn');
+
+    function getHeaders(includeJson = false) {
+      const headers = {};
+      if (includeJson) {
+        headers['Content-Type'] = 'application/json';
+      }
+      const token = keyInput.value.trim();
+      if (token) {
+        headers['Authorization'] = `Bearer ${token}`;
+      }
+      return headers;
+    }
+
+    async function loadStudents() {
+      statusEl.textContent = 'Loading students...';
+      try {
+        const res = await fetch(API_URL, {
+          method: 'GET',
+          headers: getHeaders(false),
+        });
+        const body = await res.json();
+
+        if (!res.ok) {
+          listEl.replaceChildren();
+          statusEl.textContent = `Error (${res.status}): ${body.error || 'Unauthorized'}`;
+          return;
+        }
+
+        const rows = Array.isArray(body.data) ? body.data : [];
+        const fragment = document.createDocumentFragment();
+
+        for (const student of rows) {
+          const li = document.createElement('li');
+          li.textContent = student.name;
+          fragment.appendChild(li);
+        }
+
+        listEl.replaceChildren(fragment);
+        statusEl.textContent = `Loaded ${rows.length} student(s).`;
+      } catch (err) {
+        statusEl.textContent = 'Network error while loading students.';
+      }
+    }
+
+    formEl.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const name = nameInput.value.trim();
+      const email = emailInput.value.trim();
+
+      if (!name || !email) {
+        statusEl.textContent = 'Please enter both name and email.';
+        return;
+      }
+
+      try {
+        const res = await fetch(API_URL, {
+          method: 'POST',
+          headers: getHeaders(true),
+          body: JSON.stringify({ name, email }),
+        });
+        const body = await res.json();
+
+        if (res.status === 201) {
+          nameInput.value = '';
+          emailInput.value = '';
+          statusEl.textContent = `Created student: ${body.data.name}`;
+          await loadStudents();
+        } else {
+          statusEl.textContent = `Failed (${res.status}): ${body.error || 'Could not create student'}`;
+        }
+      } catch (err) {
+        statusEl.textContent = 'Network error while saving student.';
+      }
+    });
+
+    refreshBtn.addEventListener('click', loadStudents);
+    loadStudents();
+  </script>
+</body>
+</html>
