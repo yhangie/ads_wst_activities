@@ -1,0 +1,172 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 2rem 1rem;
+  font-family: system-ui, -apple-system, sans-serif;
+  background-color: #f4f6f9;
+  color: #1e293b;
+  line-height: 1.5;
+}
+
+header,
+main {
+  max-width: 940px;
+  margin: 0 auto;
+}
+
+.card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 1.5rem;
+  margin-bottom: 1.75rem;
+}
+
+h1, h2, h3 {
+  margin-top: 0;
+}
+
+/*Task 1: SVG Styling (100% CSS-driven, uses currentColor)*/
+.icon-showcase {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 2.5rem;
+  margin-top: 1rem;
+}
+
+.icon-box {
+  margin: 0;
+  text-align: center;
+  color: #0f766e; /* Inherited by currentColor inside the SVG */
+}
+
+/* Different surrounding text color on the 96px container to prove inheritance */
+.icon-box.size-96 {
+  color: #7c3aed;
+}
+
+.brand-icon {
+  display: block;
+  cursor: pointer;
+}
+
+/* Explicit display sizes controlled purely via CSS */
+.size-24 .brand-icon  { width: 24px;  height: 24px; }
+.size-96 .brand-icon  { width: 96px;  height: 96px; }
+.size-300 .brand-icon { width: 300px; height: 300px; }
+
+/* Shape styles — zero presentation attributes in HTML */
+.icon-bg {
+  fill: currentColor;
+  transition: fill 0.25s ease;
+}
+
+.icon-frame {
+  fill: none;
+  stroke: #ffffff;
+  stroke-width: 5;
+  transition: stroke 0.25s ease;
+}
+
+.icon-wave {
+  fill: none;
+  stroke: #facc15;
+  stroke-width: 6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: stroke 0.25s ease;
+}
+
+/* CSS-only hover state */
+.brand-icon:hover .icon-bg {
+  fill: #dc2626;
+}
+
+.brand-icon:hover .icon-wave {
+  stroke: #ffffff;
+}
+
+/*Task 2 & Task 3: Canvases & Interactive SVG Chart*/
+.canvas-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+  gap: 1.5rem;
+}
+
+canvas {
+  display: block;
+  background: #f8fafc;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+}
+
+.controls {
+  margin-top: 0.75rem;
+}
+
+button {
+  padding: 0.55rem 1rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #ffffff;
+  background-color: #2563eb;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+button:hover {
+  background-color: #1d4ed8;
+}
+
+/* Task 3 SVG Chart */
+#chart-svg {
+  width: 420px;
+  max-width: 100%;
+  height: auto;
+  display: block;
+  background: #f8fafc;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+}
+
+.svg-bar {
+  fill: #2563eb;
+  cursor: pointer;
+  transition: fill 0.2s ease;
+}
+
+.svg-bar:hover {
+  fill: #f97316;
+}
+
+.svg-bar.active {
+  fill: #16a34a;
+}
+
+.svg-label {
+  font-family: system-ui, sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  fill: #1e293b;
+  text-anchor: middle;
+  pointer-events: none;
+}
+
+.svg-axis {
+  stroke: #64748b;
+  stroke-width: 2;
+}
+
+#bar-click-output {
+  font-weight: 600;
+  color: #0f172a;
+}
+
+.fault-log li {
+  margin-bottom: 0.75rem;
+}
