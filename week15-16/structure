@@ -1,0 +1,8 @@
+week15-16/
+├── security_db.sql     # Database & users table schema
+├── db.php              # Shared PDO database connection & HTML escape helper
+├── task1_xss.php       # Task 1: Toggleable Vulnerable vs. Fixed Reflected XSS demo
+├── signup.php          # Task 2: User registration with password_hash()
+├── login.php           # Task 2: Authentication with password_verify() & session_regenerate_id()
+├── dashboard.php       # Task 2 & Task 3: Authenticated dashboard + CSRF-protected profile/note form
+└── logout.php          # Session teardown
