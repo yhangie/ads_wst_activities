@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Week 14 · Lesson 1 — Canvas &amp; SVG</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <h1>Canvas &amp; SVG — Week 14 · Lesson 1</h1>
+  </header>
+
+  <main>
+    <!--TASK 1: Hand-written Accessible Inline SVG Icon
+         - Uses <circle>, <rect>, and <path> (3 distinct shapes)
+         - viewBox="0 0 100 100", zero width/height/fill attributes
+         - Rendered at 24px, 96px, and 300px-->
+    <section class="card" id="task-1">
+      <h2>Task 1 — Hand-write an SVG Icon</h2>
+      <p class="color-context">
+        Surrounding text color controls <code>currentColor</code> (hover each icon to test CSS transitions):
+      </p>
+
+      <div class="icon-showcase">
+        <!-- 24px -->
+        <figure class="icon-box size-24">
+          <svg class="brand-icon" viewBox="0 0 100 100" role="img">
+            <title>PulseNode Logo</title>
+            <circle class="icon-bg" cx="50" cy="50" r="46" />
+            <rect class="icon-frame" x="24" y="24" width="52" height="52" rx="10" />
+            <path class="icon-wave" d="M 30 52 L 42 52 L 47 36 L 54 64 L 59 52 L 70 52" />
+          </svg>
+          <figcaption>24 px</figcaption>
+        </figure>
+
+        <!-- 96px -->
+        <figure class="icon-box size-96">
+          <svg class="brand-icon" viewBox="0 0 100 100" role="img">
+            <title>PulseNode Logo</title>
+            <circle class="icon-bg" cx="50" cy="50" r="46" />
+            <rect class="icon-frame" x="24" y="24" width="52" height="52" rx="10" />
+            <path class="icon-wave" d="M 30 52 L 42 52 L 47 36 L 54 64 L 59 52 L 70 52" />
+          </svg>
+          <figcaption>96 px</figcaption>
+        </figure>
+
+        <!-- 300px -->
+        <figure class="icon-box size-300">
+          <svg class="brand-icon" viewBox="0 0 100 100" role="img">
+            <title>PulseNode Logo</title>
+            <circle class="icon-bg" cx="50" cy="50" r="46" />
+            <rect class="icon-frame" x="24" y="24" width="52" height="52" rx="10" />
+            <path class="icon-wave" d="M 30 52 L 42 52 L 47 36 L 54 64 L 59 52 L 70 52" />
+          </svg>
+          <figcaption>300 px</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!--TASK 2: Draw on a Canvas (Shapes + Redrawable Bar Chart)-->
+    <section class="card" id="task-2">
+      <h2>Task 2 — Draw on a Canvas</h2>
+
+      <div class="canvas-grid">
+        <div>
+          <h3>Five Primitives</h3>
+          <canvas id="shapes-canvas" width="420" height="220"></canvas>
+        </div>
+
+        <div>
+          <h3>Canvas Bar Chart (5 Values)</h3>
+          <canvas id="chart-canvas" width="420" height="220"></canvas>
+          <div class="controls">
+            <button type="button" id="redraw-btn">Redraw with Random Values</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!--TASK 3: Build the Same Chart Twice (SVG + Fault Log + Analysis)-->
+    <section class="card" id="task-3">
+      <h2>Task 3 — Same Chart in SVG, Fault Experiments &amp; Analysis</h2>
+
+      <div class="svg-chart-wrapper">
+        <h3>Interactive SVG Bar Chart (Same Data Array)</h3>
+        <svg id="chart-svg" viewBox="0 0 420 220" role="img">
+          <title>Interactive Five-Bar Chart</title>
+        </svg>
+        <p id="bar-click-output" aria-live="polite">Click any bar above to inspect its index and value.</p>
+      </div>
+
+      <h3>Deliberate Canvas Faults &amp; Observations</h3>
+      <ul class="fault-log">
+        <li>
+          <strong>Fault 1 — Removing <code>ctx.beginPath()</code> before the triangle:</strong>
+          Without starting a fresh subpath, the triangle's <code>moveTo</code> and <code>lineTo</code> commands stayed appended to the circle's subpath. When <code>ctx.fill()</code> ran, the canvas drew a straight connecting segment from the circle's rightmost edge (<code>0</code> radians) straight into the triangle's apex and filled the merged contour as one continuous shape.
+        </li>
+        <li>
+          <strong>Fault 2 — Sizing the canvas in CSS (<code>style="width: 420px; height: 220px;"</code>) instead of HTML attributes:</strong>
+          Omitting the HTML <code>width</code> and <code>height</code> attributes left the canvas drawing buffer at its browser default of <code>300 &times; 150</code> bitmap pixels while CSS stretched that small raster bitmap up to <code>420 &times; 220</code> CSS pixels. Every crisp vertical bar, diagonal line, and text label became noticeably blurry, pixelated, and slightly distorted horizontally because the aspect ratio changed from <code>2:1</code> to <code>21:11</code>.
+        </li>
+      </ul>
+
+      <h3>Architecture Recommendation (5 Sentences)</h3>
+      <p class="recommendation">
+        For a dashboard of twelve bars, I would ship the SVG version because twelve elements add negligible overhead to the browser's DOM while giving each bar native hover states, keyboard focus, and click events without writing custom coordinate hit-testing math. SVG also keeps crisp typography and responsive scaling across high-DPI displays via a single <code>viewBox</code>, which suits interactive business dashboards where users frequently inspect individual data points. Conversely, for a live visualiser of ten thousand points, I would ship the HTML5 Canvas version because inserting and updating ten thousand live <code>&lt;circle&gt;</code> or <code>&lt;rect&gt;</code> DOM nodes on every animation frame triggers severe layout recalculation and style-matching bottlenecks. Canvas writes pixels directly into a single immediate-mode bitmap buffer, allowing JavaScript to clear and repaint ten thousand points at 60 frames per second with constant memory overhead. When the element count grows into the thousands and per-item DOM interaction is no longer practical, immediate-mode pixel rendering outperforms retained-mode scene graphs.
+      </p>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
