@@ -1,0 +1,14 @@
+week14/
+├── README.md                          # Combined documentation explaining what was built for every task in Lessons 1 & 2
+│
+├── lesson1/                           # Week 14 · Lesson 1 of 2 — Canvas & SVG
+│   ├── index.html                     # Task 1 (24px/96px/300px inline SVG icon), Task 2 (canvases), Task 3 (SVG chart + fault log + 5-sentence analysis)
+│   ├── style.css                      # External stylesheet (currentColor inheritance, CSS-only SVG hover states, layout)
+│   └── script.js                      # Canvas 2D primitives, bottom-anchored bar chart + redraw, and interactive SVG bar chart
+│
+└── lesson2/                           # Week 14 · Lesson 2 of 2 — AI-Assisted Development
+    ├── school_db.sql                  # MySQL database + students table schema + 15 sample student records
+    ├── vague_students.php             # Task 1A: Raw unconstrained AI output (kept untouched to demonstrate defects)
+    ├── constrained_students.php       # Task 1B: Raw constrained AI output (kept untouched for comparison)
+    ├── task2-fixed.php                # Task 2: Hand-written hardened pagination script (FILTER_VALIDATE_INT, PDO::PARAM_INT, htmlspecialchars)
+    └── task3_hallucination.php        # Task 3: Live demo + official docs verification table for PDO, Bootstrap 5.3, and Alpine.js 3
