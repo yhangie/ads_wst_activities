@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Task 4 — Bootstrap Gallery Rebuild</title>
+  <!-- Vendored Bootstrap CSS BEFORE custom stylesheet -->
+  <link rel="stylesheet" href="vendor/bootstrap-5.3.3.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-light text-dark py-4">
+  <header class="container text-center mb-4">
+    <h1 class="h2 fw-bold">Server &amp; Network Hardware Gallery</h1>
+    <p class="text-muted">Bootstrap 5.3.3 grid rebuild using container, row, and responsive columns.</p>
+  </header>
+
+  <main class="container">
+    <div class="row g-4">
+      <div class="col-12 col-md-6 col-lg-4">
+        <figure class="card h-100 shadow-sm border-0 mb-0">
+          <img
+            src="https://picsum.photos/id/1/400/300"
+            srcset="https://picsum.photos/id/1/400/300 400w, https://picsum.photos/id/1/800/600 800w"
+            sizes="(max-width: 768px) 100vw, (max-width: 992px) 50vw, 33vw"
+            class="card-img-top gallery-img"
+            alt="Developer typing code on an open laptop resting on a wooden desk"
+            loading="lazy">
+          <figcaption class="card-body fw-medium">1. Workstation Setup (with srcset)</figcaption>
+        </figure>
+      </div>
+
+      <div class="col-12 col-md-6 col-lg-4">
+        <figure class="card h-100 shadow-sm border-0 mb-0">
+          <img
+            src="https://picsum.photos/id/2/600/450"
+            class="card-img-top gallery-img"
+            alt="Close-up view of a laptop keyboard and trackpad in natural light"
+            loading="lazy">
+          <figcaption class="card-body fw-medium">2. Terminal Interface</figcaption>
+        </figure>
+      </div>
+
+      <div class="col-12 col-md-6 col-lg-4">
+        <figure class="card h-100 shadow-sm border-0 mb-0">
+          <img
+            src="https://picsum.photos/id/3/600/450"
+            class="card-img-top gallery-img"
+            alt="Mobile phone displaying an analytics interface next to a notebook"
+            loading="lazy">
+          <figcaption class="card-body fw-medium">3. Mobile Diagnostics</figcaption>
+        </figure>
+      </div>
+
+      <div class="col-12 col-md-6 col-lg-4">
+        <figure class="card h-100 shadow-sm border-0 mb-0">
+          <img
+            src="https://picsum.photos/id/48/600/450"
+            class="card-img-top gallery-img"
+            alt="Minimalist silver laptop displaying a dark-themed code editor"
+            loading="lazy">
+          <figcaption class="card-body fw-medium">4. Development Environment</figcaption>
+        </figure>
+      </div>
+
+      <div class="col-12 col-md-6 col-lg-4">
+        <figure class="card h-100 shadow-sm border-0 mb-0">
+          <img
+            src="https://picsum.photos/id/60/600/450"
+            class="card-img-top gallery-img"
+            alt="Desktop computer monitor, mechanical keyboard, and mouse on a clean desk"
+            loading="lazy">
+          <figcaption class="card-body fw-medium">5. Admin Console</figcaption>
+        </figure>
+      </div>
+
+      <div class="col-12 col-md-6 col-lg-4">
+        <figure class="card h-100 shadow-sm border-0 mb-0">
+          <img
+            src="https://picsum.photos/id/119/600/450"
+            class="card-img-top gallery-img"
+            alt="Open laptop showing a web application layout beside a ceramic mug"
+            loading="lazy">
+          <figcaption class="card-body fw-medium">6. Production Deployment</figcaption>
+        </figure>
+      </div>
+    </div>
+  </main>
+
+  <!-- Vendored Bootstrap Bundle JS BEFORE closing </body> -->
+  <script src="vendor/bootstrap-5.3.3.bundle.min.js"></script>
+</body>
+</html>
