@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Week 13 · Lesson 1 — Images &amp; Video</title>
+  <style>
+    body {
+      font-family: system-ui, sans-serif;
+      max-width: 900px;
+      margin: 2rem auto;
+      padding: 0 1rem;
+      line-height: 1.5;
+    }
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.25rem;
+    }
+    figure {
+      margin: 0;
+    }
+    img {
+      display: block;
+      max-width: 100%;
+      height: auto;
+    }
+    video {
+      width: 100%;
+      max-width: 720px;
+      height: auto;
+      display: block;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Media Gallery &amp; Captioned Video</h1>
+
+    <section class="gallery" aria-label="Image gallery">
+      <!-- Image 1: Above the fold (NO loading="lazy") -->
+      <figure>
+        <img
+          src="assets/img/sample-800.jpg"
+          srcset="assets/img/sample-800.jpg 400w, assets/img/hero-800.jpg 800w"
+          sizes="(max-width: 600px) 100vw, 800px"
+          alt="meow meow meow"
+          width="800"
+          height="533"
+        />
+        <figcaption>1. Lab overview (responsive srcset)</figcaption>
+      </figure>
+
+      <!-- Images 2-6: Below the fold (loading="lazy" + explicit width/height + real alt) -->
+      <figure>
+        <img src="assets/img/IMG.jpg" alt="Close-up of a network switch patch panel with Ethernet cables" width="800" height="533" loading="lazy" />
+        <figcaption>2. meow</figcaption>
+      </figure>
+
+      <figure>
+        <img src="assets/img/sample.jpg" alt="Developer desk showing a code editor and terminal window" width="800" height="533" loading="lazy" />
+        <figcaption>3. meow</figcaption>
+      </figure>
+
+      <figure>
+        <img src="assets/img/sample.jpg" alt="Server rack inside a ventilated equipment cabinet" width="800" height="533" loading="lazy" />
+        <figcaption>4. meow</figcaption>
+      </figure>
+
+      <figure>
+        <img src="assets/img/sample.jpg" alt="Notebook with handwritten network topology diagram and IP notes" width="800" height="533" loading="lazy" />
+        <figcaption>5. meow</figcaption>
+      </figure>
+
+      <figure>
+        <img src="assets/img/sample.jpg" alt="Two students testing a web application on a laptop" width="800" height="533" loading="lazy" />
+        <figcaption>6. meow</figcaption>
+      </figure>
+    </section>
+
+    <section aria-label="Captioned video">
+      <h2>Short Clip</h2>
+      <video controls poster="assets/media/poster.jpg">
+        <source src="assets/media/demo.webm" type="video/webm" />
+        <source src="assets/media/meow.mp4" type="video/mp4" />
+        <track kind="captions" src="assets/media/captions.vtt" srclang="en" label="English" default />
+        Your browser does not support embedded HTML5 video.
+        <a href="assets/media/meow.mp4" download>Download the MP4 video clip</a>.
+      </video>
+    </section>
+  </main>
+</body>
+</html>
