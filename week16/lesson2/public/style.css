@@ -1,0 +1,16 @@
+body {
+    font-family: system-ui, sans-serif;
+    max-width: 600px;
+    margin: 2rem auto;
+    padding: 0 1rem;
+}
+
+.error {
+    color: #b00020;
+    font-weight: bold;
+}
+
+.success {
+    color: #006400;
+    font-weight: bold;
+}
