@@ -1,0 +1,10 @@
+week16-lesson2/
+├── config.php          # Database credentials (placed above public/ for Task 3 secrets audit)
+├── .gitignore          # Excludes config.php from Git history
+├── attacker/           # Separate origin/port for Task 1 CSRF exploit test
+│   └── attacker.html   # Auto-submitting cross-site POST form
+└── public/             # Public web root (`php -S localhost:8000 -t public`)
+    ├── headers.php     # Global security headers include (Task 2 CSP without 'unsafe-inline')
+    ├── styles.css      # External stylesheet (eliminates inline styles blocked by CSP)
+    ├── index.php       # Minimal app with login, CSRF-protected state change, & Top 10 targets
+    └── README.md       # Lesson 2 write-up (CSRF proof, curl -I headers, CSP fixes, & Top 10 audit)
