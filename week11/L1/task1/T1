@@ -1,0 +1,15 @@
+* run this in powershell after Triggering 404 and Check access.log
+--- Get-Content C:\xampp2\apache\logs\access.log -Tail 10
+
+
+*PS C:\xampp2\htdocs\ads-wst> Get-Content C:\xampp2\apache\logs\access.log -Tail 10
+::1 - - [01/Dec/2026:10:02:07 +0800] "GET /ads-wst/week4/style.css HTTP/1.1" 200 1873 "http://localhost/ads-wst/week4/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36 Edg/157.0.0.0"
+::1 - - [01/Dec/2026:10:02:24 +0800] "GET /ads-wst/week4/ HTTP/1.1" 304 - "-" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36 Edg/157.0.0.0"
+::1 - - [01/Dec/2026:10:02:30 +0800] "GET /.well-known/appspecific/com.chrome.devtools.json HTTP/1.1" 404 295 "-" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36 Edg/157.0.0.0"
+::1 - - [01/Dec/2026:10:03:22 +0800] "GET /.well-known/appspecific/com.chrome.devtools.json HTTP/1.1" 404 295 "-" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36 Edg/157.0.0.0"
+::1 - - [01/Dec/2026:10:05:09 +0800] "GET /.well-known/appspecific/com.chrome.devtools.json HTTP/1.1" 404 295 "-" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36 Edg/157.0.0.0"
+::1 - - [01/Dec/2026:10:07:02 +0800] "GET /ads-wst/week4/ HTTP/1.1" 200 1701 "-" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36 Edg/157.0.0.0"
+::1 - - [01/Dec/2026:10:07:02 +0800] "GET /ads-wst/week4/style.css HTTP/1.1" 200 1873 "http://localhost/ads-wst/week4/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36 Edg/157.0.0.0"
+::1 - - [01/Dec/2026:10:07:02 +0800] "GET /favicon.ico HTTP/1.1" 200 30894 "http://localhost/ads-wst/week4/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36 Edg/157.0.0.0"
+::1 - - [01/Dec/2026:10:07:02 +0800] "GET /.well-known/appspecific/com.chrome.devtools.json HTTP/1.1" 404 295 "-" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36 Edg/157.0.0.0"
+::1 - - [01/Dec/2026:10:18:42 +0800] "GET /ads-wst/week4/missing.html HTTP/1.1" 404 295 "-" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36 Edg/157.0.0.0"
