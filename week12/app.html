@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Week 12 Lesson 1 & 2  — Paged Students & Live Messages</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 700px; margin: 2rem auto; padding: 0 1rem; }
+    .row { display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap; margin: 0.75rem 0; }
+    input, button { padding: 0.5rem; }
+    .msg { padding: 0.65rem; border-radius: 6px; margin: 0.5rem 0; }
+    .info { background: #e8f2fc; color: #0b4f8a; }
+    .err { background: #fde8e8; color: #9b1c1c; }
+    ul { list-style: none; padding: 0; }
+    li { padding: 0.5rem 0; border-bottom: 1px solid #e5e7eb; }
+  </style>
+</head>
+<body>
+  <h1>Week 12 · Lesson 1 & 2 </h1>
+
+  <div class="row">
+    <label for="api-key">API Key:</label>
+    <input type="password" id="api-key" placeholder="Paste random_bytes key" style="flex: 1 1 260px;" />
+    <button type="button" id="save-key">Load Data</button>
+  </div>
+
+  <div id="status" class="msg info" hidden></div>
+
+  <h2>Students (Paginated)</h2>
+  <div class="row">
+    <button type="button" id="prev-page">Previous</button>
+    <span id="page-info">Page 1</span>
+    <button type="button" id="next-page">Next</button>
+  </div>
+  <ul id="students"></ul>
+
+  <h2>Live Messages (Polls every 5s when tab is active)</h2>
+  <ul id="messages"></ul>
+
+  <script>
+    const keyInput = document.getElementById('api-key');
+    const saveKeyBtn = document.getElementById('save-key');
+    const statusEl = document.getElementById('status');
+    const studentsEl = document.getElementById('students');
+    const messagesEl = document.getElementById('messages');
+    const pageInfoEl = document.getElementById('page-info');
+    const prevBtn = document.getElementById('prev-page');
+    const nextBtn = document.getElementById('next-page');
+
+    let currentPage = 1;
+    let totalPages = 1;
+    const perPage = 5;
+    let lastMessageId = 0;
+    let pollTimer = null;
+
+    function getApiKey() {
+      return keyInput.value.trim() || localStorage.getItem('w12_api_key') || '';
+    }
+
+    function setStatus(text, type = 'info') {
+      statusEl.textContent = text;
+      statusEl.className = `msg ${type}`;
+      statusEl.hidden = false;
+    }
+
+    function authHeaders() {
+      const key = getApiKey();
+      return key ? { Authorization: `Bearer ${key}` } : {};
+    }
+
+    async function loadStudents(page = 1) {
+      setStatus('Loading students...', 'info');
+      studentsEl.innerHTML = '';
+
+      try {
+        const res = await fetch(`api/students.php?page=${page}&per_page=${perPage}`, {
+          headers: authHeaders(),
+        });
+        const payload = await res.json();
+
+        if (!res.ok) {
+          throw new Error(payload.error || `HTTP ${res.status}`);
+        }
+
+        currentPage = payload.page;
+        totalPages = payload.total_pages;
+        pageInfoEl.textContent = `Page ${currentPage} of ${totalPages} (Total: ${payload.total})`;
+        prevBtn.disabled = currentPage <= 1;
+        nextBtn.disabled = currentPage >= totalPages;
+
+        statusEl.hidden = true;
+        for (const s of payload.data) {
+          const li = document.createElement('li');
+          li.textContent = `#${s.id} — ${s.name} (${s.email})`;
+          studentsEl.appendChild(li);
+        }
+      } catch (err) {
+        setStatus(`Students error: ${err.message}`, 'err');
+      }
+    }
+
+    async function pollMessages() {
+      // Pause polling while the tab is hidden
+      if (document.hidden || !getApiKey()) {
+        return;
+      }
+
+      try {
+        const res = await fetch(`api/messages.php?since=${lastMessageId}`, {
+          headers: authHeaders(),
+        });
+        const payload = await res.json();
+
+        if (!res.ok) {
+          throw new Error(payload.error || `HTTP ${res.status}`);
+        }
+
+        for (const m of payload.messages) {
+          const li = document.createElement('li');
+          li.textContent = `[#${m.id}] ${m.body}`;
+          messagesEl.appendChild(li);
+        }
+
+        if (typeof payload.newest_id === 'number' && payload.newest_id > lastMessageId) {
+          lastMessageId = payload.newest_id;
+        }
+      } catch (err) {
+        // Survive failed ticks (e.g., MySQL stopped) and keep polling on next tick
+        setStatus(`Live poll paused/failed temporarily: ${err.message}`, 'err');
+      }
+    }
+
+    function startPolling() {
+      if (pollTimer !== null) {
+        clearInterval(pollTimer);
+      }
+      pollMessages();
+      pollTimer = setInterval(pollMessages, 5000);
+    }
+
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden && getApiKey()) {
+        pollMessages();
+      }
+    });
+
+    saveKeyBtn.addEventListener('click', () => {
+      const val = keyInput.value.trim();
+      if (val) {
+        localStorage.setItem('w12_api_key', val);
+      }
+      lastMessageId = 0;
+      messagesEl.innerHTML = '';
+      loadStudents(1);
+      startPolling();
+    });
+
+    prevBtn.addEventListener('click', () => {
+      if (currentPage > 1) loadStudents(currentPage - 1);
+    });
+
+    nextBtn.addEventListener('click', () => {
+      if (currentPage < totalPages) loadStudents(currentPage + 1);
+    });
+
+    const savedKey = getApiKey();
+    if (savedKey) {
+      keyInput.value = savedKey;
+      loadStudents(1);
+      startPolling();
+    } else {
+      setStatus('Enter your API key above and click Load Data.', 'info');
+    }
+  </script>
+</body>
+</html>
