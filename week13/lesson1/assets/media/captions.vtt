@@ -1,0 +1,13 @@
+WEBVTT
+
+00:00.500 --> 00:03.200
+Welcome to the Week 13 media lab walkthrough.
+
+00:03.500 --> 00:06.800
+First, we check total image weight in DevTools Network.
+
+00:07.100 --> 00:10.400
+Next, we verify responsive srcset selection when resizing.
+
+00:10.700 --> 00:14.000
+Finally, we test muted playback with visible captions.
