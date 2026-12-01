@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Task 1 — Responsive Image Gallery</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Server &amp; Network Hardware Gallery</h1>
+    <p>Responsive CSS Grid layout with lazy loading and multi-resolution srcset.</p>
+  </header>
+
+  <main class="gallery">
+    <figure class="card">
+      <img
+        src="sample.jpg"
+        srcset="sample.jpg 400w, sample.jpg 800w"
+        sizes="(max-width: 600px) 100vw, (max-width: 900px) 50vw, 33vw"
+        alt="Developer typing code on an open laptop resting on a wooden desk"
+        loading="lazy">
+      <figcaption>1. meow </figcaption>
+    </figure>
+
+    <figure class="card">
+      <img
+        src="sample.jpg"
+        srcset="sample.jpg 600w, sample.jpg 800w"
+        sizes="(max-width: 600px) 100vw, (max-width: 900px) 50vw, 33vw"
+        alt="Close-up view of a laptop keyboard and trackpad in natural light"
+        loading="lazy">
+      <figcaption>2. meow</figcaption>
+    </figure>
+
+    <figure class="card">
+      <img
+        src="sample.jpg"
+        srcset="sample.jpg 600w, sample.jpg 800w"
+        sizes="(max-width: 600px) 100vw, (max-width: 900px) 50vw, 33vw"
+        alt="Mobile phone displaying an analytics interface next to a notebook"
+        loading="lazy">
+      <figcaption>3. meow </figcaption>
+    </figure>
+
+    <figure class="card">
+      <img
+        src="sample.jpg"
+        srcset="sample.jpg 600w, sample.jpg 800w"
+        sizes="(max-width: 600px) 100vw, (max-width: 900px) 50vw, 33vw"
+        alt="Minimalist silver laptop displaying a dark-themed code editor"
+        loading="lazy">
+      <figcaption>4. meow</figcaption>
+    </figure>
+
+    <figure class="card">
+      <img
+        src="sample.jpg"
+        srcset="sample.jpg 600w, sample.jpg 800w"
+        sizes="(max-width: 600px) 100vw, (max-width: 900px) 50vw, 33vw"
+        alt="Desktop computer monitor, mechanical keyboard, and mouse on a clean desk"
+        loading="lazy">
+      <figcaption>5. meow</figcaption>
+    </figure>
+
+    <figure class="card">
+      <img
+        src="sample.jpg"
+        srcset="sample.jpg 600w, sample.jpg 800w"
+        sizes="(max-width: 600px) 100vw, (max-width: 900px) 50vw, 33vw"
+        alt="Open laptop showing a web application layout beside a ceramic mug"
+        loading="lazy">
+      <figcaption>6. meow</figcaption>
+    </figure>
+  </main>
+</body>
+</html>
