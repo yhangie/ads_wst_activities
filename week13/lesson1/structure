@@ -1,0 +1,17 @@
+week13/
+└── lesson1/
+    ├── index.html
+    └── assets/
+        ├── img/
+        │   ├── hero-400.jpg        # Small srcset candidate (400w)
+        │   ├── hero-800.jpg        # Large srcset candidate / default src (800w)
+        │   ├── gallery-2.jpg       # Lazy below-the-fold image #2
+        │   ├── gallery-3.jpg       # Lazy below-the-fold image #3
+        │   ├── gallery-4.jpg       # Lazy below-the-fold image #4
+        │   ├── gallery-5.jpg       # Lazy below-the-fold image #5
+        │   └── gallery-6.jpg       # Lazy below-the-fold image #6
+        └── media/
+            ├── poster.jpg          # Video poster frame
+            ├── demo.mp4            # Primary MP4 source + download fallback target
+            ├── demo.webm           # Secondary WebM source (optional/if produced)
+            └── captions.vtt        # Hand-written WebVTT captions
