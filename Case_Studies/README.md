@@ -1,0 +1,1 @@
+This folder contains Case Studies from our Midterm exam
